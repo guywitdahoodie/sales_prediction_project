@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Prediction System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Sales Prediction System</h1>
+            <p class="subtitle">Predict Product Sales Category (Low / Medium / High)</p>
+        </header>
+
+        <main>
+            <div class="form-container">
+                <form id="predictionForm">
+                    <div class="form-group">
+                        <label for="price">Price ($)</label>
+                        <input type="number" id="price" name="price" step="0.01" min="0" required 
+                               placeholder="Enter product price">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="discount">Discount (%)</label>
+                        <input type="number" id="discount" name="discount" step="0.1" min="0" max="100" 
+                               placeholder="Enter discount percentage">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="advertising_spend">Advertising Spend ($)</label>
+                        <input type="number" id="advertising_spend" name="advertising_spend" step="0.01" min="0" 
+                               placeholder="Enter advertising spend">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="season">Season</label>
+                        <select id="season" name="season">
+                            <option value="Spring">Spring</option>
+                            <option value="Summer">Summer</option>
+                            <option value="Fall">Fall</option>
+                            <option value="Winter">Winter</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="store_id">Store ID</label>
+                        <input type="text" id="store_id" name="store_id" 
+                               placeholder="Enter store ID (optional)">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="product_id">Product ID</label>
+                        <input type="text" id="product_id" name="product_id" 
+                               placeholder="Enter product ID (optional)">
+                    </div>
+
+                    <button type="submit" id="predictBtn" class="btn-primary">
+                        <span id="btnText">Predict Sales Category</span>
+                        <span id="btnLoader" class="loader" style="display: none;"></span>
+                    </button>
+                </form>
+            </div>
+
+            <div id="resultContainer" class="result-container" style="display: none;">
+                <h2>Prediction Result</h2>
+                <div id="resultContent"></div>
+            </div>
+
+            <div id="errorContainer" class="error-container" style="display: none;">
+                <h3>❌ Error</h3>
+                <p id="errorMessage"></p>
+            </div>
+        </main>
+
+        <footer>
+            <p>Machine Learning Classification System | Built with Flask & JavaScript</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
